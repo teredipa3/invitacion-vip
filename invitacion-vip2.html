@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invitación Ultrasecreta</title>
+
+<style>
+
+body{
+margin:0;
+background:#060606;
+font-family:Arial;
+color:#f5e6b3;
+display:flex;
+justify-content:center;
+padding:40px 0;
+}
+
+/* CONTENEDOR */
+
+.wrapper{
+width:90%;
+max-width:420px;
+text-align:center;
+}
+
+/* SOBRE */
+
+.envelope{
+position:relative;
+width:100%;
+height:240px;
+cursor:pointer;
+margin:auto;
+animation:vibrate 2s infinite;
+}
+
+@keyframes vibrate{
+0%,100%{transform:translateX(0);}
+50%{transform:translateX(1px);}
+}
+
+.base{
+position:absolute;
+width:100%;
+height:100%;
+background:#111;
+border:2px solid #d4af37;
+border-radius:8px;
+box-shadow:0 0 25px rgba(212,175,55,0.4);
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:#1a1a1a;
+clip-path:polygon(0 0,50% 60%,100% 0);
+border-top:2px solid #d4af37;
+transform-origin:top;
+transition:1s;
+}
+
+.envelope.open{
+animation:none;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+/* CARTA */
+
+.letter{
+margin-top:20px;
+background:#070707;
+border:2px solid #d4af37;
+border-radius:8px;
+padding:25px;
+box-shadow:0 0 30px rgba(212,175,55,0.3);
+display:none;
+text-align:left;
+}
+
+.letter.show{
+display:block;
+animation:fadeIn 1s;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+text-align:center;
+color:#d4af37;
+letter-spacing:2px;
+font-size:18px;
+}
+
+.button{
+margin-top:25px;
+padding:12px;
+border:2px solid #d4af37;
+text-align:center;
+cursor:pointer;
+border-radius:6px;
+color:#d4af37;
+}
+
+.button:hover{
+background:#d4af37;
+color:#000;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="envelope" onclick="openEnvelope()">
+<div class="base"></div>
+<div class="flap"></div>
+</div>
+
+<div class="letter" id="letter">
+
+<h1>📩 INVITACIÓN ULTRASECRETA</h1>
+
+<p>Para: La futura señora en misión especial 👰‍♀️<br>
+Asunto: Operación: Últimos días de libertad</p>
+
+<p>
+Atención, agente.<br>
+La cuenta atrás ha comenzado y tu presencia es obligatoria.<br>
+No se aceptan excusas. No se permiten filtraciones.
+</p>
+
+<p>
+🕒 Fecha y hora de extracción: viernes 20 de febrero a las 15:30 h<br>
+📍 Punto de encuentro: Debajo de tu casa<br>
+🎒 Equipamiento: Maleta lista para acción inmediata
+</p>
+
+<p>
+💼 Contenido recomendado para la misión:<br>
+• Ropa de cambio para actividad clasificada<br>
+• Atuendo nocturno para desatar el caos elegante<br>
+• Neceser y básicos de supervivencia<br>
+• Dignidad… si queda espacio
+</p>
+
+<p>
+📍 Destino: Información restringida<br>
+🥂 Equipo asignado: Altamente impredecible<br>
+🍸 Consecuencias probables: Risas y ligera amnesia selectiva
+</p>
+
+<p>
+No preguntes.<br>
+No investigues.<br>
+Solo confirma tu “sí, acepto”.
+</p>
+
+
+</div>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+
+document.querySelector(".envelope").classList.add("open");
+document.getElementById("letter").classList.add("show");
+
+}
+
+
+</script>
+
+</body>
+</html>
